@@ -1,42 +1,29 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "TejoVik — Software, Websites & Apps",
-  description: "TejoVik builds custom software, web, and mobile applications with ongoing support.",
-  icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
+  metadataBase: new URL("https://tejovik.com"),
+  title: {
+    default: "TejoVik Technology | Software, Web, AI & Cloud Solutions",
+    template: "%s | TejoVik Technology",
   },
+  description: "TejoVik partners with businesses to design, develop and scale modern software, web applications, mobile apps and AI-powered digital solutions.",
+  applicationName: "TejoVik Technology",
+  keywords: ["TejoVik", "software development", "web development", "custom software", "mobile app development", "AI solutions", "cloud and DevOps"],
   openGraph: {
-    title: "TejoVik",
-    description: "Custom software, websites & apps — built fast, right, and supported.",
-    url: "https://tejovik.example",
-    siteName: "TejoVik",
-    images: [{ url: "/logo.svg", width: 1200, height: 630, alt: "TejoVik" }],
-    type: "website"
+    title: "TejoVik Technology | Turning Ideas Into Powerful Digital Solutions",
+    description: "Custom software, web and mobile applications, AI solutions and product engineering.",
+    url: "https://tejovik.com",
+    siteName: "TejoVik Technology",
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TejoVik Technology — Digital Solutions" }],
   },
-  metadataBase: new URL("https://example.com")
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {/* Navbar always visible */}
-          <Navbar />
-
-          {/* Main content with top padding to avoid overlapping fixed Navbar */}
-          <main>{children}</main>
-
-          {/* Footer */}
-          <Footer />
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to content</a><Navbar/><div id="main-content">{children}</div><Footer/></body></html>;
 }

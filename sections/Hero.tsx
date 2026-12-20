@@ -1,70 +1,10 @@
-"use client";
-import LottiePlayer from "@/components/LottiePlayer";
-import { LOTTIES } from "@/lib/lotties";
 import Link from "next/link";
-
-export default function Hero() {
-  return (
-    <section className="container grid md:grid-cols-2 gap-10 items-center pt-10 md:pt-20 relative py-24">
-      {/* LEFT Content */}
-      <div className="space-y-6 text-center md:text-left relative">
-        {/* Gradient glow behind heading */}
-        <div
-          className="absolute -top-10 -left-20 w-72 h-72 
-                        bg-gradient-to-r from-[#FF512F] via-[#DD2476] to-[#FF512F] 
-                        blur-3xl opacity-30 animate-pulse rounded-full"
-        ></div>
-
-        {/* Hero heading with shimmer */}
-        <h1 className="relative text-4xl md:text-6xl font-extrabold tracking-tight">
-          TejoVik builds <span className="text-gradient-shimmer">software</span>
-          , websites & apps
-        </h1>
-
-        {/* Subtext */}
-        <p className="text-lg text-gray-600 dark:text-gray-300 max-w-xl mx-auto md:mx-0 relative">
-          From idea to launch, we deliver fast, reliable and scalable solutions—
-          with ongoing support.
-        </p>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-wrap gap-4 justify-center md:justify-start relative">
-          {/* Primary shimmer button */}
-          <Link href="/contact" className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#ff512f] via-[#dd2476] to-[#ff512f] 
-                       text-white font-semibold shadow-lg hover:shadow-xl transition-all button-gradient-shimmer">
-            Start a Project
-          </Link>
-
-          {/* Secondary shimmer filled button */}
-         <a
-          href="#services"
-          className="px-5 py-3 rounded-2xl font-medium 
-                    text-gray-800 dark:text-gray-200
-                    border border-gray-300 dark:border-gray-700
-                    bg-white dark:bg-gray-900
-                    hover:bg-gradient-to-r hover:from-[#ff512f] hover:via-[#dd2476] hover:to-[#ff512f]
-                    hover:text-white 
-                    transition-all shadow-sm hover:shadow-md secondary-button-gradient-shimmer"
-        >
-          Our Services
-        </a>
-        </div>
-      </div>
-
-      {/* RIGHT Content */}
-      <div className="relative max-w-md md:ml-auto">
-        {/* Rotating gradient glow */}
-        <div
-          className="absolute inset-0 rounded-full 
-                        bg-gradient-to-r from-[#FF512F] via-[#DD2476] to-[#FF512F] 
-                        blur-3xl opacity-40 animate-spin-slow"
-        ></div>
-
-        {/* Foreground Lottie */}
-        <div className="relative">
-          <LottiePlayer src={LOTTIES.hero} />
-        </div>
-      </div>
-    </section>
-  );
-}
+import { ArrowDown, ArrowUpRight, Braces, Check, Code2, Layers3, Sparkles } from "lucide-react";
+const stats = [{ value: "Digital-first", label: "Product thinking" }, { value: "End-to-end", label: "Delivery capability" }, { value: "Built to scale", label: "Future-ready systems" }];
+export default function Hero() { return <section className="hero-section"><div className="hero-noise"/><div className="hero-glow hero-glow-a"/><div className="hero-glow hero-glow-b"/><div className="container hero-inner">
+  <div className="hero-copy"><div className="hero-eyebrow"><span className="eyebrow-signal"/> SOFTWARE · DESIGN · ENGINEERING</div><h1>Turning ideas into <span>powerful digital solutions.</span></h1><p className="hero-description">TejoVik partners with businesses to design, develop and scale modern software, web applications and intelligent digital experiences.</p><div className="hero-actions"><Link href="/contact" className="button-primary">Start a project <ArrowUpRight size={18}/></Link><a href="#services" className="button-quiet">Explore our expertise <ArrowDown size={16}/></a></div><div className="hero-stats">{stats.map(s=><div key={s.value}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div></div>
+  <div className="hero-art" aria-label="Abstract digital product interface illustration"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-cross cross-one"/><div className="art-cross cross-two"/><div className="dashboard-card">
+    <div className="dashboard-top"><div className="dashboard-brand"><span className="mini-mark">T</span> tejovik <span className="dashboard-pill">Workspace</span></div><span className="dashboard-dots">•••</span></div>
+    <div className="dashboard-content"><aside><span className="dash-active"><Layers3 size={13}/> Overview</span><span><Code2 size={13}/> Products</span><span><Braces size={13}/> Development</span><span><Sparkles size={13}/> Intelligence</span></aside><div className="dash-main"><div className="dash-greeting">Digital, thoughtfully engineered.<small>One connected view of your product journey.</small></div><div className="dash-metrics"><div><small>PRODUCT</small><b>01</b><span>Strategy</span></div><div><small>ENGINEERING</small><b>02</b><span>Build</span></div><div><small>GROWTH</small><b>03</b><span>Scale</span></div></div><div className="dash-chart"><div className="chart-heading"><b>From concept to capability</b><span>OUR APPROACH</span></div><div className="chart-lines"><i/><i/><i/><i/><svg viewBox="0 0 360 92" preserveAspectRatio="none"><path d="M0 78 C35 72 43 42 78 55 S128 75 158 39 S210 54 240 28 S305 46 360 5" fill="none" stroke="#6b8cff" strokeWidth="3"/><path d="M0 78 C35 72 43 42 78 55 S128 75 158 39 S210 54 240 28 S305 46 360 5 L360 92 L0 92Z" fill="url(#chartFill)" opacity=".22"/><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#6b8cff"/><stop offset="1" stopColor="#6b8cff" stopOpacity="0"/></linearGradient></defs></svg></div></div></div></div>
+    <div className="dashboard-bottom"><span><i/> SYSTEMS THINKING</span><span>DESIGNED TO EVOLVE ↗</span></div></div><div className="floating-chip chip-top"><span className="chip-icon"><Sparkles size={16}/></span><span><b>Ideas, engineered.</b><small>Technology with purpose</small></span></div><div className="floating-chip chip-bottom"><span className="chip-icon chip-check"><Check size={16}/></span><span><b>Built for what&apos;s next</b><small>Flexible · Reliable · Scalable</small></span></div></div>
+</div><div className="container hero-footnote"><span>INDEPENDENT TECHNOLOGY PARTNER</span><span className="footnote-rule"/><span>SCROLL TO EXPLORE ↓</span></div></section>; }

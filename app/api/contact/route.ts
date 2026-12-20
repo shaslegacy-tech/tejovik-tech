@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
-export async function POST(req: Request) {
-  const body = await req.json().catch(() => null);
-  if (!body?.name || !body?.email || !body?.message) {
-    return NextResponse.json({ ok: false, error: "Missing fields" }, { status: 400 });
-  }
-  // TODO: send email or save to DB
-  return NextResponse.json({ ok: true });
+// Email delivery is not configured yet. Do not return a success response for
+// enquiries that have not actually been delivered or persisted.
+export async function POST() {
+  return NextResponse.json(
+    { ok: false, error: "Contact delivery is not configured. Please use the email enquiry link." },
+    { status: 501 }
+  );
 }

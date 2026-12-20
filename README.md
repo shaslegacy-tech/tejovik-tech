@@ -1,34 +1,27 @@
-# TejoVik Website (Next.js 15 + Tailwind + TypeScript + Lottie)
+# TejoVik Technology Website
 
-A modern, animated company site for **TejoVik** with sections: About, Services, Why Choose Us, Contact.
-Animations are implemented using **Lottie** only (via `lottie-react`).
+A responsive Next.js website for TejoVik, positioned as a full-service software development and technology partner.
 
-## Quick Start
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
-# open http://localhost:3000
 ```
 
-> Replace Lottie placeholders in `lib/lotties.ts` with your own JSON files.
-> You can drop JSON files in `/public/lotties` and reference them like `/lotties/hero.json`.
+Open http://localhost:3000.
 
-## Features
-- Next.js 15 (App Router) + TypeScript
-- Tailwind CSS (dark mode supported with `next-themes`)
-- Page loader using Lottie
-- Responsive navbar with mobile drawer
-- Dedicated pages: `/about`, `/services`, `/why-choose-us`, `/contact`
-- API route placeholder at `/api/contact`
+## Production build
 
-## Where to change content
-- **Brand**: `public/logo.svg`
-- **Animations**: `lib/lotties.ts` (files in `public/lotties/*`)
-- **Sections**: `sections/*`
-- **Navigation**: `components/Navbar.tsx`
+```bash
+npm run build
+npm run start
+```
 
-## Deploy
-- Build: `npm run build`
-- Start: `npm start`
-- Deploy to Vercel: import this repo and set framework to Next.js
+## Main stack
+- Next.js 15 / React 18 / TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide icons
+
+See `REDESIGN-NOTES.md` for the brand direction, homepage structure and production checks.
