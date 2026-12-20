@@ -38,28 +38,37 @@ export default function ContactSection() {
   const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [website, setWebsite] = useState("");
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = encodeURIComponent(
-      `Project enquiry — ${projectType || "New project"} — ${name}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Company: ${company || "Not provided"}`,
-        `Project type: ${projectType || "Not specified"}`,
-        `Estimated budget: ${budget || "Not specified"}`,
-        "",
-        "Project details:",
-        message,
-      ].join("\n")
-    );
-    setNotice(
-      "Your email app should open with the enquiry details. Please review and send the email to complete your enquiry."
-    );
-    window.location.href = `mailto:tech-info@tejovik.com?subject=${subject}&body=${body}`;
+    setIsSubmitting(true);
+    setNotice("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, company, projectType, budget, message, website }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "We could not send your enquiry. Please try again.");
+      }
+      setNotice(result.message || "Your enquiry has been sent. Thank you for contacting TejoVik.");
+      setName("");
+      setEmail("");
+      setCompany("");
+      setProjectType("");
+      setBudget("");
+      setMessage("");
+      setWebsite("");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Something went wrong. Please email tech-info@tejovik.com directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -159,6 +168,9 @@ export default function ContactSection() {
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#edf3ff] text-[#3269df]"><Send size={19} /></span>
               </div>
 
+              <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+              </div>
               <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
                 <label className="block text-xs font-bold text-[#34425b]">Your name <span className="text-[#e56a55]">*</span><input required minLength={2} maxLength={100} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" className={inputClass} /></label>
                 <label className="block text-xs font-bold text-[#34425b]">Work email <span className="text-[#e56a55]">*</span><input required type="email" maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" className={inputClass} /></label>
@@ -169,10 +181,10 @@ export default function ContactSection() {
               <label className="mt-5 block text-xs font-bold text-[#34425b]">Project details <span className="text-[#e56a55]">*</span><textarea required minLength={10} maxLength={5000} rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What are you looking to build? Tell us about your goals, requirements or challenges..." className={`${inputClass} min-h-[140px] resize-y leading-6`} /></label>
               <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-xs text-[11px] leading-5 text-[#8994a7]">Fields marked * are required. Your email app will open with the details ready to review.</p>
-                <button type="submit" className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#2869e8] to-[#574fd0] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/25 focus:outline-none focus:ring-4 focus:ring-blue-500/20">Prepare enquiry <Send size={16} /></button>
+                <button type="submit" disabled={isSubmitting} className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#2869e8] to-[#574fd0] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/25 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60">{isSubmitting ? "Sending…" : "Send enquiry"} <Send size={16} /></button>
               </div>
               {notice && <p role="status" className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-900">{notice}</p>}
-              <p className="mt-4 text-center text-[10px] leading-5 text-[#9aa4b5]">Your message is not sent automatically. Please review and send it from your email app.</p>
+              <p className="mt-4 text-center text-[10px] leading-5 text-[#9aa4b5]">Your enquiry is sent securely to the TejoVik team. We will use your email to reply.</p>
             </motion.form>
           </div>
         </div>

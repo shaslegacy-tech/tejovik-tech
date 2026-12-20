@@ -23,3 +23,10 @@
 4. Submit a contact enquiry and confirm the visitor's email client opens as expected.
 5. Connect a real email provider or CRM if automatic enquiry delivery is required.
 6. Verify domain ownership in Google Search Console and submit `/sitemap.xml`.
+
+
+## Contact form email integration
+- Replaced the `mailto:`-only submit action with a server-side Resend API integration.
+- Added server-side input validation, HTML escaping, a honeypot field, and provider error handling.
+- Added `.env.example` and `CONTACT-EMAIL-SETUP.md` with deployment instructions.
+- Delivery remains inactive until a Resend API key and verified sender are configured in the environment.
