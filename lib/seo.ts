@@ -16,7 +16,7 @@ export const organizationSchema = {
     "TejoVik Technology Solutions is a software development company building custom software, web and mobile applications, AI-powered solutions and cloud platforms for modern businesses.",
   email: "tech-info@tejovik.com",
   telephone: "+91-9935232465",
-
+  image: `${siteUrl}/og.png`,
   // Service-area information instead of publishing a residential address.
   areaServed: [
     {
@@ -41,6 +41,11 @@ export const organizationSchema = {
     availableLanguage: ["English", "Hindi"],
   },
 
+  sameAs: [
+    "https://github.com/shaslegacy-tech",
+    "https://www.linkedin.com/in/shashi-kant-ojha-mern",
+  ],
+
   knowsAbout: [
     "Custom software development",
     "Web application development",
@@ -62,6 +67,60 @@ export const websiteSchema = {
   publisher: {
     "@id": organizationId,
   },
+};
+
+export const homePageSchema = {
+  "@type": "WebPage",
+  "@id": `${siteUrl}/#webpage`,
+  url: siteUrl,
+  name: "Software Development Company in Navi Mumbai | TejoVik",
+  description:
+    "TejoVik Technology Solutions builds custom software, web and mobile applications, AI-powered solutions and digital products.",
+  inLanguage: "en-IN",
+  isPartOf: { "@id": websiteId },
+  about: { "@id": organizationId },
+  mainEntity: { "@id": organizationId },
+};
+
+const homepageServices = [
+  {
+    name: "Custom Software Development",
+    description: "Tailored, scalable and secure business applications.",
+  },
+  {
+    name: "Web and Mobile App Development",
+    description: "High-performance web and mobile experiences.",
+  },
+  {
+    name: "AI and Data Solutions",
+    description: "AI-powered applications, automation and intelligent workflows.",
+  },
+  {
+    name: "Cloud and DevOps",
+    description: "Reliable, scalable and cost-optimised cloud solutions.",
+  },
+  {
+    name: "Product Engineering",
+    description:
+      "Digital products built and supported from idea through launch and growth.",
+  },
+];
+
+export const servicesListSchema = {
+  "@type": "ItemList",
+  "@id": `${siteUrl}/#services`,
+  name: "TejoVik Technology Solutions services",
+  itemListElement: homepageServices.map((service, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Service",
+      ...service,
+      provider: { "@id": organizationId },
+      areaServed: "India",
+      url: `${siteUrl}/services`,
+    },
+  })),
 };
 
 export function breadcrumbSchema(

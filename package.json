@@ -10,6 +10,7 @@
     "postinstall": "echo \"✅ Install complete. Run 'npm run dev' to start.\""
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "clsx": "2.1.1",
     "framer-motion": "^12.23.12",
     "lottie-react": "2.4.0",

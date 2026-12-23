@@ -1,12 +1,13 @@
-# TejoVik Technology
+# TejoVik Technology Solutions
 
-> TejoVik designs and develops custom software, web and mobile applications, AI-enabled workflows, and cloud solutions for businesses.
+> TejoVik builds custom software, web and mobile applications, AI-enabled workflows, and cloud solutions for businesses.
 
 Canonical website: https://tejovik.com/
-Location: CBD Belapur, Navi Mumbai, Maharashtra, India
+Location: Navi Mumbai, Maharashtra, India
 Contact: tech-info@tejovik.com
+Phone: +91-9935232465
 
-## About
+## About and company
 - https://tejovik.com/about
 - https://tejovik.com/why-choose-us
 
@@ -18,5 +19,14 @@ Contact: tech-info@tejovik.com
 - https://tejovik.com/work
 - https://tejovik.com/blog
 
-## Contact
+## Contact and policies
 - https://tejovik.com/contact
+- https://tejovik.com/privacy
+- https://tejovik.com/terms
+
+## Agent discovery
+- Homepage in Markdown: https://tejovik.com/markdown
+- MCP Server Card: https://tejovik.com/api/mcp/server-card
+- MCP endpoint: https://tejovik.com/api/mcp
+
+The MCP and in-browser WebMCP tools provide read-only access to public company, expertise, and page information.

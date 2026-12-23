@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import WebMcpTools from "@/components/WebMcpTools";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 const dmSans = localFont({
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
       <body>
         <JsonLd data={{ "@context": "https://schema.org", "@graph": [organizationSchema, websiteSchema] }} />
+        <WebMcpTools />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navbar />
         <div id="main-content">{children}</div>
