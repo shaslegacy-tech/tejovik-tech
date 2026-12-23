@@ -22,13 +22,28 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tejovik.com"),
+
   title: {
-    default: "TejoVik Technology | Software, Web, AI & Cloud Solutions",
-    template: "%s | TejoVik Technology",
+    default: "TejoVik | Software Development & Technology Solutions",
+    template: "%s | TejoVik",
   },
-  description: "TejoVik is a software development company in Navi Mumbai building custom software, web and mobile applications, AI solutions and cloud platforms.",
-  applicationName: "TejoVik Technology",
-  keywords: ["TejoVik", "software development", "web development", "custom software", "mobile app development", "AI solutions", "cloud and DevOps"],
+
+  description:
+    "TejoVik Technology Solutions builds custom software, web and mobile applications, AI-powered solutions and cloud platforms for businesses in Navi Mumbai and beyond.",
+
+  applicationName: "TejoVik",
+
+ keywords: [
+    "TejoVik",
+    "TejoVik Technology Solutions",
+    "software development company Navi Mumbai",
+    "custom software development",
+    "web development",
+    "mobile app development",
+    "AI automation",
+    "cloud and DevOps",
+  ],
+
   alternates: { canonical: "/" },
   robots: {
     index: true,
@@ -41,27 +56,46 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  authors: [{ name: "TejoVik Technology", url: "https://tejovik.com/about" }],
-  creator: "TejoVik Technology",
-  publisher: "TejoVik Technology",
+  authors: [
+    {
+      name: "TejoVik Technology Solutions",
+      url: "https://tejovik.com/about",
+    },
+  ],
+  creator: "TejoVik",
+  publisher: "TejoVik Technology Solutions",
   category: "Technology",
   icons: {
-    icon: [{ url: "/favicon.ico", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.ico", type: "image/svg+xml" },
+    ],
     shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
+
   openGraph: {
-    title: "TejoVik Technology | Turning Ideas Into Powerful Digital Solutions",
-    description: "Custom software, web and mobile applications, AI solutions and product engineering.",
+    title: "TejoVik | Turning Ideas Into Powerful Digital Solutions",
+    description:
+      "Custom software, web and mobile applications, AI solutions and product engineering by TejoVik.",
     url: "https://tejovik.com",
-    siteName: "TejoVik Technology",
+    siteName: "TejoVik",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TejoVik Technology — Digital Solutions" }],
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "TejoVik Technology Solutions",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TejoVik Technology | Digital Solutions",
-    description: "Custom software, web and mobile applications, AI solutions and product engineering.",
+    title: "TejoVik | Technology Solutions",
+    description:
+      "Custom software, web and mobile applications, AI solutions and product engineering.",
     images: ["/og.png"],
   },
 };

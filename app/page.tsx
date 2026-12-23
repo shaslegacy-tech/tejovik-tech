@@ -3,9 +3,10 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, BrainCircuit, Building2, Check, ChevronRight, Cloud, Code2, GraduationCap, HeartPulse, Layers3, Lightbulb, Rocket, ShoppingCart, Smartphone, Workflow } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
 
+
 export const metadata = createPageMetadata(
   "Software Development Company in Navi Mumbai",
-  "TejoVik builds custom software, web and mobile applications, AI-powered solutions and digital products for businesses in India and beyond.",
+  "TejoVik Technology Solutions builds custom software, web and mobile applications, AI-powered solutions and digital products for businesses in India and beyond.",
   "/",
 );
 
