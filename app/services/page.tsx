@@ -3,10 +3,16 @@ import Link from "next/link";
 import {
   ArrowRight, ArrowUpRight, BrainCircuit, Check, Cloud, Code2,
   Database, Gauge, Layers3, LockKeyhole, MonitorSmartphone, Palette,
-  Rocket, ServerCog, Smartphone, Workflow, Zap
+  Rocket, ServerCog, Workflow, Zap
 } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { createPageMetadata, organizationId, siteUrl } from "@/lib/seo";
 
-export const metadata = { title: "Services", description: "Explore TejoVik services across custom software, web and mobile apps, AI automation, cloud, DevOps and product engineering.", alternates: { canonical: "/services" } };
+export const metadata = createPageMetadata(
+  "Software Development Services",
+  "Explore TejoVik services across custom software, web and mobile apps, AI automation, cloud, DevOps and product engineering.",
+  "/services",
+);
 
 
 const services = [
@@ -36,6 +42,21 @@ const principles = [
 export default function ServicesPage() {
   return (
     <main className="services-page">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "OfferCatalog",
+        name: "TejoVik Technology Services",
+        url: `${siteUrl}/services`,
+        itemListElement: services.map((service) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            name: service.title,
+            description: service.detail,
+            provider: { "@id": organizationId },
+          },
+        })),
+      }} />
       <section className="services-hero">
         <div className="services-hero-glow services-glow-a" />
         <div className="services-hero-glow services-glow-b" />

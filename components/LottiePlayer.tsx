@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function LottiePlayer({ src, loop = true, autoplay = true, className }: Props) {
-  const [animationData, setAnimationData] = useState<any>(null);
+  const [animationData, setAnimationData] = useState<unknown>(null);
 
   useEffect(() => {
     async function load() {

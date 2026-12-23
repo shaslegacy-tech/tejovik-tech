@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const MAX_MESSAGE_LENGTH = 5000;
+const MAX_REQUEST_BODY_BYTES = 16 * 1024;
 const allowedProjectTypes = new Set([
   "Web application",
   "Mobile application",
@@ -30,6 +31,56 @@ function escapeHtml(value: string): string {
   });
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+async function readPayload(request: NextRequest): Promise<
+  { payload: Record<string, unknown> } | { error: "invalid" | "too_large" }
+> {
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BODY_BYTES) {
+    return { error: "too_large" };
+  }
+
+  const reader = request.body?.getReader();
+  if (!reader) return { error: "invalid" };
+
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BODY_BYTES) {
+        try {
+          await reader.cancel();
+        } catch (error) {
+          console.error("Could not stop oversized contact request body:", error);
+        }
+        return { error: "too_large" };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    const body = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      body.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const payload: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(body));
+    return isRecord(payload) ? { payload } : { error: "invalid" };
+  } catch {
+    return { error: "invalid" };
+  }
+}
+
 export async function POST(request: NextRequest) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
@@ -42,12 +93,14 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let payload: Record<string, unknown>;
-  try {
-    payload = await request.json();
-  } catch {
+  const body = await readPayload(request);
+  if ("error" in body) {
+    if (body.error === "too_large") {
+      return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
+    }
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
+  const { payload } = body;
 
   // Quietly accept honeypot submissions without sending email.
   if (text(payload.website, 200)) {
@@ -61,7 +114,7 @@ export async function POST(request: NextRequest) {
   const budget = text(payload.budget, 80);
   const message = text(payload.message, MAX_MESSAGE_LENGTH);
 
-  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
+  if (name.length < 2 || /[\u0000-\u001f\u007f]/.test(name) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
     return NextResponse.json({ ok: false, error: "Please provide a valid name, email and project description." }, { status: 400 });
   }
 

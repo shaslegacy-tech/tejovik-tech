@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Blocks, Building2, GraduationCap, HeartPulse, Layers3, Search, ShoppingBag, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Blocks, Building2, GraduationCap, HeartPulse, Layers3, Search, Workflow } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Selected Work", description: "Explore TejoVik digital platform concepts and product experiences across healthcare, education and community operations.", alternates: { canonical: "/work" } };
+export const metadata = createPageMetadata(
+  "Selected Software and Digital Product Work",
+  "Explore TejoVik digital platform concepts and product experiences across healthcare, education and community operations.",
+  "/work",
+);
 
 const projects = [
   { slug:"ojasya-biopharma", name:"Ojasya Biopharma", category:"Healthcare & Life Sciences", type:"Business website · Digital platform", description:"A digital platform concept for a biopharma business, bringing company information, product communication and business workflows into a cohesive online experience.", tags:["Next.js", "Node.js", "MongoDB"], icon:HeartPulse, tone:"bio", label:"BIOPHARMA" },

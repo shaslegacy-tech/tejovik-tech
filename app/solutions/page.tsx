@@ -5,8 +5,13 @@ import {
   CloudCog, Code2, Cpu, GraduationCap, HeartPulse, Layers3, Network,
   PackageCheck, ShoppingCart, Sparkles, Workflow
 } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Solutions", description: "Explore digital commerce, education, healthcare, community management, enterprise operations and AI-powered business solutions.", alternates: { canonical: "/solutions" } };
+export const metadata = createPageMetadata(
+  "Industry and Business Technology Solutions",
+  "Explore digital commerce, education, healthcare, community management, enterprise operations and AI-powered business solutions.",
+  "/solutions",
+);
 
 
 const solutions = [

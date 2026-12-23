@@ -1,33 +1,6 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 64 64"
-  aria-label="TejoVik brand icon"
->
-  <defs>
-    <linearGradient id="tvGrad" x1="0%" y1="0%" x2="200%" y2="0%">
-      <stop offset="0%" stop-color="#ff512f" />
-      <stop offset="50%" stop-color="#dd2476" />
-      <stop offset="100%" stop-color="#ff512f" />
-    </linearGradient>
-    <radialGradient id="tvGlow" cx="50%" cy="50%" r="60%">
-      <stop offset="60%" stop-color="rgba(255,255,255,0.2)" />
-      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
-    </radialGradient>
-  </defs>
-
-  <!-- soft plate -->
-  <path
-    d="M20 6h24c3.1 0 5.9 1.7 7.3 4.4l9.2 17.2c1.4 2.7 1.4 5.9 0 8.6l-9.2 17.2C50 56.3 47.1 58 44 58H20c-3.1 0-5.9-1.7-7.3-4.4L3.6 36.2c-1.4-2.7-1.4-5.9 0-8.6L12.7 10.4C14.1 7.7 16.9 6 20 6Z"
-    fill="url(#tvGrad)"
-    opacity="0.12"
-  />
-
-  <!-- monogram T -->
-  <g fill="url(#tvGrad)">
-    <path d="M12 20c0-1.657 1.343-3 3-3h34c1.657 0 3 1.343 3 3s-1.343 3-3 3H35v23c0 1.657-1.343 3-3 3s-3-1.343-3-3V23H15c-1.657 0-3-1.343-3-3Z" />
-    <path d="M46 26L26 46" stroke="url(#tvGrad)" stroke-width="4" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1420" role="img" aria-label="TejoVik logo">
+  <g>
+    <path fill="#0739D8" fill-rule="evenodd" d="M 304 828 L 304 948 L 432 948 L 436 944 L 436 832 L 432 828 Z M 304 636 L 304 728 L 408 728 L 408 636 Z M 1596 448 L 1396 448 L 1328 464 L 1284 488 L 1256 516 L 1008 924 L 868 1144 L 652 868 L 620 848 L 592 840 L 480 840 L 620 1076 L 656 1128 L 664 1148 L 836 1420 L 988 1420 L 996 1412 L 1260 988 L 1332 880 L 1368 816 L 1392 784 Z M 60 356 L 220 576 L 640 576 L 644 580 L 644 840 L 660 844 L 700 868 L 860 1028 L 860 580 L 864 576 L 1104 576 L 1240 352 L 60 352 Z"/>
+    <path fill="#FF403B" fill-rule="evenodd" d="M 428 720 L 428 804 L 512 804 L 512 724 L 508 720 Z M 1300 428 L 1352 396 L 1392 388 L 1620 388 L 1764 188 L 1440 188 L 1420 212 Z"/>
   </g>
-
-  <!-- glow -->
-  <circle cx="32" cy="32" r="28" fill="url(#tvGlow)" opacity="0.15" />
 </svg>

@@ -18,6 +18,13 @@ npm run build
 npm run start
 ```
 
+## SEO and production checks
+
+- Route metadata, canonical URLs, Open Graph/Twitter cards and structured data are defined in the App Router.
+- `/robots.txt`, `/sitemap.xml` and `/llms.txt` expose crawl, sitemap and AI-readable site information.
+- Production security response headers are configured in `next.config.ts`.
+- Run `npm run lint`, `npx tsc --noEmit` and `npm audit` before deployment.
+
 ## Main stack
 - Next.js 15 / React 18 / TypeScript
 - Tailwind CSS

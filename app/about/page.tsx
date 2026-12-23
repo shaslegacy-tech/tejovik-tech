@@ -5,8 +5,13 @@ import {
   Compass, Layers3, LockKeyhole, MessageCircle, MonitorSmartphone,
   Rocket, ShieldCheck, Sparkles, Target, Workflow
 } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "About", description: "Learn about TejoVik’s approach to thoughtful software development, digital product engineering and practical technology solutions.", alternates: { canonical: "/about" } };
+export const metadata = createPageMetadata(
+  "About TejoVik",
+  "Learn about TejoVik’s approach to thoughtful software development, digital product engineering and practical technology solutions.",
+  "/about",
+);
 
 
 const capabilities = [

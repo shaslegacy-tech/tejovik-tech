@@ -1,8 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, BrainCircuit, Building2, Check, ChevronRight, Cloud, Code2, GraduationCap, HeartPulse, Layers3, Lightbulb, Rocket, ShoppingCart, Smartphone, Workflow } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Home", description: "TejoVik builds custom software, web and mobile applications, AI-powered solutions and digital products for modern businesses.", alternates: { canonical: "/" } };
+export const metadata = createPageMetadata(
+  "Software Development Company in Navi Mumbai",
+  "TejoVik builds custom software, web and mobile applications, AI-powered solutions and digital products for businesses in India and beyond.",
+  "/",
+);
 
 const services = [
   { icon: Code2, title: "Custom Software Development", desc: "Tailored, scalable and secure business applications.", tone: "blue" },
@@ -22,7 +27,6 @@ const projects = [
 const steps = [
   { icon: Lightbulb, title: "Discover", desc: "Understand your goals and needs" }, { icon: Layers3, title: "Design", desc: "Create intuitive and scalable design" }, { icon: Code2, title: "Build", desc: "Develop with modern technologies" }, { icon: Rocket, title: "Deliver", desc: "Deploy, support and scale" },
 ];
-function Brand({ footer = false }: { footer?: boolean }) { return <Link href="/" className={`brand-lockup ${footer ? "brand-footer" : ""}`} aria-label="TejoVik Technology home"><Image src="/brand/tejovik-mark.png" alt="" width={56} height={56} className="brand-symbol" priority/><span className="brand-word"><strong>TejoVik<sup>®</sup></strong><small>Technology Solutions</small></span></Link>; }
 function ProjectVisual({ variant, kind }: { variant: string; kind: string }) { return <div className={`project-visual ${variant}`}><div className="visual-glow"/><div className="visual-window"><div className="visual-bar"><i/><i/><i/><span>{kind}</span></div><div className="visual-body"><div className="visual-sidebar"><b/><b/><b/><b/></div><div className="visual-main"><div className="visual-heading"/><div className="visual-kpis"><i/><i/><i/></div><div className="visual-graph"><i/><i/><i/><i/><i/></div><div className="visual-footer-lines"><i/><i/></div></div></div></div><div className="visual-orb orb-a"/><div className="visual-orb orb-b"/></div>; }
 export default function HomePage() { return <>
   <section className="reference-hero" id="home"><div className="hero-backdrop"/><div className="container reference-hero-grid"><div className="reference-copy"><div className="hero-pill"><Code2 size={16}/> Software Development Company</div><h1>Turning Ideas Into<br/>Powerful <span>Digital<br className="mobile-break"/> Solutions</span></h1><p>TejoVik partners with businesses to design, develop and scale modern software, web applications, mobile apps and AI-powered solutions that create real business impact.</p><div className="reference-actions"><Link href="/contact" className="gradient-button">Start a Project <ArrowRight size={18}/></Link><Link href="/work" className="outline-button"><span className="play-icon">▶</span> Watch Our Work</Link></div><div className="hero-highlights"><div><Rocket/><span><b>Product-minded</b><small>Engineering</small></span></div><div><Building2/><span><b>Business-first</b><small>Solutions</small></span></div><div><Check/><span><b>Built to scale</b><small>With confidence</small></span></div></div></div><div className="reference-hero-art"><Image src="/hero/tejovik-dashboard.png" alt="Laptop and mobile showing a modern digital product dashboard" fill priority sizes="(max-width: 780px) 100vw, 58vw"/></div></div></section>

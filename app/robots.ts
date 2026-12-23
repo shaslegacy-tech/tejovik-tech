@@ -8,5 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/api/"],
     },
     sitemap: "https://tejovik.com/sitemap.xml",
+    host: "https://tejovik.com",
   };
 }
