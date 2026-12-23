@@ -18,7 +18,7 @@ export default function Footer() {
           <div><h4>Our Services</h4><Link href="/services">Custom Software</Link><Link href="/services">Web &amp; Mobile Apps</Link><Link href="/services">AI &amp; Automation</Link><Link href="/services">Cloud &amp; DevOps</Link><Link href="/services">Product Engineering</Link></div>
           <div className="footer-contact"><h4>Start a Conversation</h4><span>CBD Belapur, Navi Mumbai, Maharashtra, India</span><a href="mailto:tech-info@tejovik.com"><Mail/> tech-info@tejovik.com</a><a href="tel:+919935232465"><Phone/> +91-9935232465</a><a href="mailto:shas.legacy@gmail.com"><Mail/> shas.legacy@gmail.com</a><div className="flex items-center gap-4 pt-2"><a href="https://github.com/shaslegacy-tech" target="_blank" rel="noopener noreferrer" aria-label="TejoVik on GitHub"><Github/></a><a href="https://www.linkedin.com/in/shashi-kant-ojha-mern" target="_blank" rel="noopener noreferrer" aria-label="TejoVik on LinkedIn"><Linkedin/></a></div><Link href="/contact" className="footer-contact-link">Tell us about your project <ArrowUpRight/></Link></div>
         </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} TejoVik Technology. All rights reserved.</span><Link href="/contact">Contact TejoVik</Link></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} TejoVik Technology. All rights reserved.</span><div className="flex gap-5"><Link href="/contact">Contact TejoVik</Link><Link href="/privacy">Privacy</Link></div></div>
       </div>
     </footer>
   );

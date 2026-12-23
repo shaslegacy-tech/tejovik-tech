@@ -5,7 +5,7 @@ const projectSlugs = ["ojasya-biopharma", "little-home-school", "maruti-niwas-ch
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://tejovik.com";
-  const staticRoutes = ["", "/about", "/services", "/solutions", "/work", "/blog", "/contact", "/why-choose-us"];
+  const staticRoutes = ["", "/about", "/services", "/solutions", "/work", "/blog", "/contact", "/why-choose-us", "/privacy"];
 
   return [
     ...staticRoutes.map((route) => ({

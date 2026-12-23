@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
-  Clock3,
   Globe2,
   Mail,
-  MapPin,
   Phone,
   Github,
   Linkedin,
@@ -180,11 +179,11 @@ export default function ContactSection() {
               </div>
               <label className="mt-5 block text-xs font-bold text-[#34425b]">Project details <span className="text-[#e56a55]">*</span><textarea required minLength={10} maxLength={5000} rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What are you looking to build? Tell us about your goals, requirements or challenges..." className={`${inputClass} min-h-[140px] resize-y leading-6`} /></label>
               <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xs text-[11px] leading-5 text-[#8994a7]">Fields marked * are required. Your email app will open with the details ready to review.</p>
+                <p className="max-w-xs text-[11px] leading-5 text-[#8994a7]">Fields marked * are required. We&apos;ll reply to the email address you provide. Read our <Link href="/privacy" className="font-semibold text-[#3269df] underline underline-offset-2">Privacy Notice</Link>.</p>
                 <button type="submit" disabled={isSubmitting} className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#2869e8] to-[#574fd0] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-600/25 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60">{isSubmitting ? "Sending…" : "Send enquiry"} <Send size={16} /></button>
               </div>
               {notice && <p role="status" className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-3 text-sm leading-6 text-blue-900">{notice}</p>}
-              <p className="mt-4 text-center text-[10px] leading-5 text-[#9aa4b5]">Your enquiry is sent securely to the TejoVik team. We will use your email to reply.</p>
+              <p className="mt-4 text-center text-[10px] leading-5 text-[#9aa4b5]">When you submit, your enquiry is delivered to TejoVik through Resend, our email provider.</p>
             </motion.form>
           </div>
         </div>
