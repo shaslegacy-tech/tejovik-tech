@@ -5,7 +5,14 @@ import {
   CloudCog, Code2, Cpu, GraduationCap, HeartPulse, Layers3, Network,
   PackageCheck, ShoppingCart, Sparkles, Workflow
 } from "lucide-react";
-import { createPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import {
+  createPageMetadata,
+  breadcrumbSchema,
+  siteUrl,
+  websiteId,
+  organizationId,
+} from "@/lib/seo";
 
 export const metadata = createPageMetadata(
   "Industry and Business Technology Solutions",
@@ -40,6 +47,23 @@ const differentiators = [
 export default function SolutionsPage() {
   return (
     <main className="solutions-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${siteUrl}/solutions#webpage`,
+          url: `${siteUrl}/solutions`,
+          name: "Industry and Business Technology Solutions",
+          description:
+            "Explore digital commerce, education, healthcare, community management, enterprise operations and AI-powered business solutions.",
+          isPartOf: { "@id": websiteId },
+          about: { "@id": organizationId },
+          breadcrumb: breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Solutions", path: "/solutions" },
+          ]),
+        }}
+      />
       <section className="solutions-hero">
         <div className="solutions-hero-glow solutions-glow-left" />
         <div className="solutions-hero-glow solutions-glow-right" />

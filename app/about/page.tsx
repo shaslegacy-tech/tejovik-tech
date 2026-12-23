@@ -5,10 +5,17 @@ import {
   Compass, Layers3, LockKeyhole, MessageCircle, MonitorSmartphone,
   Rocket, ShieldCheck, Sparkles, Target, Workflow
 } from "lucide-react";
-import { createPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import {
+  createPageMetadata,
+  breadcrumbSchema,
+  siteUrl,
+  websiteId,
+  organizationId,
+} from "@/lib/seo";
 
 export const metadata = createPageMetadata(
-  "About TejoVik",
+  "About",
   "Learn about TejoVik’s approach to thoughtful software development, digital product engineering and practical technology solutions.",
   "/about",
 );
@@ -38,6 +45,23 @@ const approach = [
 export default function AboutPage() {
   return (
     <main className="about-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": `${siteUrl}/about#webpage`,
+          url: `${siteUrl}/about`,
+          name: "About TejoVik",
+          description:
+            "Learn about TejoVik’s approach to thoughtful software development, digital product engineering and practical technology solutions.",
+          isPartOf: { "@id": websiteId },
+          about: { "@id": organizationId },
+          breadcrumb: breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        }}
+      />
       <section className="about-hero">
         <div className="about-hero-glow about-glow-one" />
         <div className="about-hero-glow about-glow-two" />
