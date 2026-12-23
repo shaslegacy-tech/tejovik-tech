@@ -67,10 +67,7 @@ export const metadata: Metadata = {
   publisher: "TejoVik Technology Solutions",
   category: "Technology",
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.ico", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },

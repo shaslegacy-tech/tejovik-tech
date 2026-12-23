@@ -33,6 +33,13 @@ export const organizationSchema = {
     },
   ],
 
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "CBD Belapur, Navi Mumbai",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "business enquiries",
